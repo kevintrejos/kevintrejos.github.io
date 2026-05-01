@@ -1,0 +1,28 @@
+node_modules/
+.next/
+.next-build/
+dist/
+out/
+
+# secrets
+.env
+.env.local
+.env.production
+
+# data
+apps/web/data/
+data/
+**/dashboard.db*
+
+# Swift
+.build/
+.swiftpm/
+Package.resolved
+
+# logs
+*.log
+
+# editor
+.DS_Store
+.idea/
+.vscode/

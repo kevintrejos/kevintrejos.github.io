@@ -1,0 +1,44 @@
+# Polymorphic Stardust — Caddy reverse proxy
+#
+# Serves the Next.js app on the local Tailscale hostname with automatic TLS
+# via tailscale-cert. The Tailscale daemon must be running and HTTPS certs
+# enabled on the tailnet (Tailscale Admin → DNS → HTTPS Certificates).
+#
+# Replace `stardust.<tailnet>.ts.net` with your actual MagicDNS hostname.
+
+{
+	auto_https off
+	admin off
+}
+
+stardust.TAILNET.ts.net {
+	tls {
+		get_certificate tailscale
+	}
+
+	encode zstd gzip
+
+	# SSE needs flushing; disable buffering for /api/stream.
+	@sse path /api/stream
+	handle @sse {
+		reverse_proxy localhost:3000 {
+			flush_interval -1
+			transport http {
+				keepalive 30s
+			}
+		}
+	}
+
+	reverse_proxy localhost:3000
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+	}
+}
+
+# Local-only access from the kiosk Chrome session — no TLS, no host check.
+:3001 {
+	reverse_proxy localhost:3000
+}

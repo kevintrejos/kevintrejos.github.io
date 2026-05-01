@@ -1,0 +1,25 @@
+{
+  "name": "home-dashboard",
+  "private": true,
+  "version": "0.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@hd/web",
+    "build": "npm run build --workspace=@hd/web",
+    "start": "npm run start --workspace=@hd/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspace=@hd/web",
+    "voice": "npm run start --workspace=@hd/voice-agent",
+    "db:push": "npm run db:push --workspace=@hd/web"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "tsx": "^4.19.2"
+  }
+}

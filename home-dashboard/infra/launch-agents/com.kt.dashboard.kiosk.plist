@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.kt.dashboard.kiosk</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Applications/Google Chrome.app/Contents/MacOS/Google Chrome</string>
+    <string>--user-data-dir=/Users/CHANGE_ME/Library/Application Support/dashboard-kiosk</string>
+    <string>--kiosk</string>
+    <string>--app=http://localhost:3000</string>
+    <string>--no-default-browser-check</string>
+    <string>--no-first-run</string>
+    <string>--disable-translate</string>
+    <string>--disable-features=Translate</string>
+    <string>--noerrdialogs</string>
+    <string>--disable-pinch</string>
+    <string>--overscroll-history-navigation=0</string>
+  </array>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>KeepAlive</key>
+  <true/>
+
+  <key>ThrottleInterval</key>
+  <integer>30</integer>
+
+  <key>StandardOutPath</key>
+  <string>/Users/CHANGE_ME/Library/Logs/home-dashboard/kiosk.out.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>/Users/CHANGE_ME/Library/Logs/home-dashboard/kiosk.err.log</string>
+</dict>
+</plist>
